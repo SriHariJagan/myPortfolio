@@ -14,6 +14,7 @@
 
 import { subjects } from "./learningData";
 import { programmingLessons } from "./learning/programming";
+import { dsaLessons } from "./learning/dsa";
 
 const questions = Object.values(subjects).flatMap(
   (subject) => subject.questions
@@ -71,6 +72,7 @@ const starterLessons = Object.fromEntries(
 export const lessons = {
   ...starterLessons,
   ...programmingLessons,
+  ...dsaLessons,
 };
 
 export const getLesson = (topicKey) => lessons[topicKey] || null;
