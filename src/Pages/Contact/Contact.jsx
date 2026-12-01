@@ -42,15 +42,12 @@ const Contact = () => {
             {personalData.available
               ? "I’m currently open to Backend and Full-Stack Developer opportunities — especially teams building secure, scalable APIs and production web applications."
               : "I’m open to discussing interesting product work and engineering collaborations."}{" "}
-            The fastest way to reach me is email or LinkedIn — I reply within a day.
+            The fastest way to reach me is email or LinkedIn.
           </p>
 
           <div className={styles.trustRow} aria-label="Trust signals">
             <span className={styles.pill}>
-              <BadgeCheck size={13} aria-hidden="true" /> Available for full-time
-            </span>
-            <span className={styles.pill}>
-              <Clock size={13} aria-hidden="true" /> Replies in ~24h
+              <BadgeCheck size={13} aria-hidden="true" /> Open to full-time roles
             </span>
             <span className={styles.pill}>
               <MapPin size={13} aria-hidden="true" /> Hyderabad · Remote
@@ -68,10 +65,6 @@ const Contact = () => {
           >
             <div className={styles.cardHead}>
               <h3>Contact Information</h3>
-              <span className={styles.responseDot}>
-                <span className={styles.dotPulse} aria-hidden="true" />
-                Fast response
-              </span>
             </div>
 
             <div className={styles.infoList}>

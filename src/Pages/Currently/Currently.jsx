@@ -24,14 +24,14 @@ const Currently = () => {
               Open to <span>Software Engineer / Full Stack</span> opportunities
             </h2>
             <p className={styles.sub}>
-              Available for full-time Software Engineer and Full Stack Developer roles where I can build secure, scalable production applications.
+              Open to full-time Software Engineer and Full Stack Developer roles where I can build secure, scalable production applications.
             </p>
           </div>
 
           <div className={styles.right}>
             <div className={styles.meta}>
               <span className={styles.pill}>
-                <Briefcase size={13} aria-hidden="true" /> Available for full-time
+                <Briefcase size={13} aria-hidden="true" /> Open to full-time roles
               </span>
               <span className={styles.pill}>
                 <MapPin size={13} aria-hidden="true" /> {personalData.location} · Remote

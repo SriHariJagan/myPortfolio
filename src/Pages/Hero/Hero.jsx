@@ -44,7 +44,7 @@ const Hero = () => {
             {personalData.available && (
               <span className={styles.available}>
                 <span className={styles.dot} aria-hidden="true" />
-                Available for full-time opportunities
+                Open to full-time roles
               </span>
             )}
           </motion.div>
@@ -71,10 +71,6 @@ const Hero = () => {
             Building <span>secure, scalable</span> backend systems and production-ready web applications using Node.js, TypeScript, Express.js, React and modern databases.
           </motion.p>
 
-          <motion.p variants={shouldReduce ? undefined : fadeUp} className={styles.body}>
-            {personalData.summary}
-          </motion.p>
-
           <motion.div variants={shouldReduce ? undefined : fadeUp} className={styles.ctaRow}>
             <a href="#work" className={styles.primaryBtn}>
               View Projects <ArrowRight size={16} aria-hidden="true" />
@@ -86,12 +82,6 @@ const Hero = () => {
               className={styles.secondaryBtn}
             >
               <Download size={16} aria-hidden="true" /> Download Resume
-            </a>
-            <a href={personalData.github} target="_blank" rel="noreferrer" className={styles.secondaryBtn} aria-label="GitHub profile">
-              <Github size={16} aria-hidden="true" /> GitHub
-            </a>
-            <a href={personalData.linkedin} target="_blank" rel="noreferrer" className={styles.secondaryBtn} aria-label="LinkedIn profile">
-              <Linkedin size={16} aria-hidden="true" /> LinkedIn
             </a>
           </motion.div>
 
@@ -107,7 +97,7 @@ const Hero = () => {
             <span className={styles.mono}>PostgreSQL</span>
             <span className={styles.sep} aria-hidden="true">/</span>
             <span className={styles.mono}>React</span>
-            <span className={styles.monoMuted}>→ Secure · Scalable · Production-oriented</span>
+            <span className={styles.monoMuted}>→ 2.5+ years shipping production software</span>
           </motion.div>
 
           <motion.div variants={shouldReduce ? undefined : fadeUp} className={styles.socials}>
@@ -180,9 +170,6 @@ const Hero = () => {
               </span>
             </div>
           </div>
-          <p className={styles.photoCaption}>
-            Engineering across the stack — UI to database to deployment.
-          </p>
         </motion.div>
       </div>
     </section>

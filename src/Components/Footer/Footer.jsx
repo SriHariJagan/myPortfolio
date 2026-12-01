@@ -48,7 +48,7 @@ const Footer = () => {
           {personalData.available && (
             <span className={styles.available}>
               <Circle size={8} className={styles.pulse} aria-hidden="true" />
-              Available for full-time opportunities
+              Open to full-time roles
             </span>
           )}
 
@@ -112,6 +112,7 @@ const Footer = () => {
               <li><a href="#experience">Experience <ArrowUpRight size={12} aria-hidden="true" /></a></li>
               <li><a href="#work">Projects <ArrowUpRight size={12} aria-hidden="true" /></a></li>
               <li><a href="#skills">Skills <ArrowUpRight size={12} aria-hidden="true" /></a></li>
+              <li><a href="/learning">Learning <ArrowUpRight size={12} aria-hidden="true" /></a></li>
             </ul>
           </nav>
 

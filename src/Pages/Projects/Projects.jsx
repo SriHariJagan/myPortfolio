@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderGit2, Sparkles, X, ExternalLink, Github, Check, Layers, Sparkle, ArrowUpRight } from "lucide-react";
+import { Sparkles, X, Github, Check, Layers, ArrowUpRight } from "lucide-react";
 import styles from "./projects.module.css";
-import { projectsData } from "../../data";
+import { projectsData, moreWorkData } from "../../data";
 import ProjectCard from "../../Components/ProjectCard/ProjectCard";
 import techIcons from "../../Components/TechIcons";
 
@@ -30,6 +30,15 @@ const ProjectModal = ({ project, onClose }) => {
   }, [onClose]);
 
   if (!project) return null;
+
+  const highlights = project.highlights || project.points?.slice(0, 3) || [];
+  const domain = (() => {
+    try {
+      return new URL(project.live).hostname.replace(/^www\./, "");
+    } catch {
+      return null;
+    }
+  })();
 
   return (
     <motion.div
@@ -63,7 +72,7 @@ const ProjectModal = ({ project, onClose }) => {
                 <span className={styles.dotYellow} />
                 <span className={styles.dotGreen} />
               </span>
-              <span className={styles.browserUrl}>{project.live ? (() => { try { return new URL(project.live).hostname; } catch { return "preview"; } })() : "preview"} — {project.category}</span>
+              <span className={styles.browserUrl}>{domain || "preview"} — {project.category}</span>
               <span className={styles.browserLive} data-live={project.live ? "true" : "false"}>
                 {project.live ? "● Live" : "○ Preview"}
               </span>
@@ -73,18 +82,14 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
             <div className={styles.modalImageBar}>
               <span className={styles.monoSmall}>{project.category} · {project.tech.length} technologies</span>
-              {project.live && (
-                <span className={styles.monoSmallAccent}>
-                  ↗ {(() => { try { return new URL(project.live).hostname; } catch { return project.live; } })()}
-                </span>
-              )}
+              {domain && <span className={styles.monoSmallAccent}>↗ {domain}</span>}
             </div>
           </div>
 
           <div className={styles.modalContent}>
             <div className={styles.modalHead}>
               <span className={styles.modalEyebrow}>
-                <Layers size={12} aria-hidden="true" /> {project.category} {project.featured ? "· Featured" : ""}
+                <Layers size={12} aria-hidden="true" /> {project.category}
               </span>
               <h3 id="modal-title" className={styles.modalTitle}>
                 {project.title}
@@ -104,84 +109,34 @@ const ProjectModal = ({ project, onClose }) => {
               })}
             </div>
 
-            {project.problem && (
-              <div className={styles.modalSection}>
-                <h4>Problem</h4>
-                <p className={styles.modalText}>{project.problem}</p>
-              </div>
-            )}
-            {project.solution && (
-              <div className={styles.modalSection}>
-                <h4>Solution</h4>
-                <p className={styles.modalText}>{project.solution}</p>
-              </div>
-            )}
-            {project.myContribution && (
-              <div className={styles.modalSection}>
-                <h4>My Contribution</h4>
-                <p className={styles.modalText}>{project.myContribution}</p>
-              </div>
-            )}
-            {project.keyFeatures && (
+            {highlights.length > 0 && (
               <div className={styles.modalSection}>
                 <h4>
-                  <Check size={14} aria-hidden="true" /> Key Features
+                  <Check size={14} aria-hidden="true" /> What I built
                 </h4>
                 <ul className={styles.modalPoints}>
-                  {project.keyFeatures.map((p, i) => (
+                  {highlights.map((p, i) => (
                     <li key={i}>{p}</li>
                   ))}
                 </ul>
               </div>
             )}
 
-            <div className={styles.modalSection}>
-              <h4>
-                <Check size={14} aria-hidden="true" /> How it was built
-              </h4>
-              <ul className={styles.modalPoints}>
-                {project.points.map((p, i) => (
-                  <li key={i}>{p}</li>
-                ))}
-              </ul>
-            </div>
-
-            {project.techStack && (
-              <div className={styles.modalSection}>
-                <h4>Technology</h4>
-                <p className={styles.modalTextMono}>{project.techStack}</p>
-              </div>
-            )}
-
-            {project.architecture && (
-              <div className={styles.modalSection}>
-                <h4>Architecture</h4>
-                <pre className={styles.architectureBlock} aria-label="Architecture diagram">
-                  {project.architecture}
-                </pre>
-                <p className={styles.architectureNote}>Represents real implementation — no invented services.</p>
-              </div>
-            )}
-
-            {project.engineeringHighlights && (
-              <div className={styles.modalSection}>
-                <h4>Engineering Highlights</h4>
-                <div className={styles.highlightRow}>
-                  {project.engineeringHighlights.map((h) => (
-                    <span key={h} className={styles.highlightChip}>{h}</span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {project.privateNote && (
-              <p className={styles.monoSmall} style={{ fontStyle: "italic", opacity: 0.85 }}>{project.privateNote}</p>
-            )}
-
             <div className={styles.modalActions}>
               {project.live && (
-                <a href={project.live} target="_blank" rel="noreferrer" className={styles.modalLive}>
-                  <ExternalLink size={14} aria-hidden="true" /> Live demo <ArrowUpRight size={12} aria-hidden="true" />
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.modalLive}
+                  aria-label={`Visit the live website for ${project.title}`}
+                >
+                  <span className={styles.modalLiveDot} aria-hidden="true" />
+                  <span className={styles.modalLiveText}>
+                    <span className={styles.modalLiveLabel}>Visit live website</span>
+                    <span className={styles.modalLiveDomain}>{domain}</span>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}
               {project.github && (
@@ -189,11 +144,8 @@ const ProjectModal = ({ project, onClose }) => {
                   <Github size={14} aria-hidden="true" /> View code
                 </a>
               )}
-              {!project.live && !project.github && !project.privateNote && (
-                <span className={styles.monoSmall}>Private build — links on request</span>
-              )}
-              {!project.live && !project.github && project.privateNote && (
-                <span className={styles.monoSmall}>Private production build — details on request</span>
+              {!project.live && !project.github && (
+                <span className={styles.monoSmall}>Private build — details on request</span>
               )}
             </div>
           </div>
@@ -203,18 +155,11 @@ const ProjectModal = ({ project, onClose }) => {
   );
 };
 
-const CATEGORIES = ["All", "Featured / Production", "Other / Production", "Product Ecosystem", "Other"];
-
 const Projects = () => {
   const [selected, setSelected] = useState(null);
-  const [activeCat, setActiveCat] = useState("All");
 
   const open = useCallback((p) => setSelected(p), []);
   const close = useCallback(() => setSelected(null), []);
-
-  const filtered = activeCat === "All" ? projectsData : projectsData.filter((p) => (p.group || p.category) === activeCat);
-  const featuredProjects = projectsData.filter((p) => p.featured);
-  const otherProjects = projectsData.filter((p) => !p.featured);
 
   return (
     <section id="work" className={styles.projects} aria-labelledby="work-heading">
@@ -225,84 +170,52 @@ const Projects = () => {
         <div className={styles.header}>
           <div className={styles.headLeft}>
             <span className={styles.eyebrow}>
-              <Sparkles size={12} aria-hidden="true" /> Selected Work · {projectsData.length} builds
+              <Sparkles size={12} aria-hidden="true" /> Selected Work
             </span>
             <h2 id="work-heading" className={styles.title}>
-              Featured <span>Projects</span>
+              Selected <span>Projects</span>
             </h2>
             <p className={styles.subtitle}>
-              <strong>Production</strong> and <strong>full-stack</strong> builds — backend, APIs and databases first, with frontend depth. Featured are largest and most detailed.
+              <strong>Four production builds</strong> I&apos;ve owned end to end — with live links where the work is public.
             </p>
-            <p className={styles.hint}>
-              <ArrowUpRight size={12} aria-hidden="true" /> Tap any card — case study with Problem → Solution → Contribution → Architecture
-            </p>
-          </div>
-
-          <div className={styles.headRight}>
-            <span className={styles.stat}>
-              <span className={styles.statNum}>{featuredProjects.length}</span>
-              <span className={styles.statLabel}>featured</span>
-            </span>
-            <span className={styles.statDivider} aria-hidden="true" />
-            <span className={styles.stat}>
-              <span className={styles.statNum}>{projectsData.filter((p) => p.live).length}</span>
-              <span className={styles.statLabel}>live</span>
-            </span>
-            <span className={styles.statDivider} aria-hidden="true" />
-            <span className={styles.stat}>
-              <span className={styles.statNum}>{projectsData.length}</span>
-              <span className={styles.statLabel}>total</span>
-            </span>
           </div>
         </div>
 
-        <div className={styles.filterBar} role="tablist" aria-label="Project categories">
-          {CATEGORIES.map((cat) => {
-            const count = cat === "All" ? projectsData.length : projectsData.filter((p) => (p.group || p.category) === cat).length;
-            const isActive = activeCat === cat;
-            return (
-              <button
-                key={cat}
-                role="tab"
-                aria-selected={isActive}
-                className={`${styles.filterBtn} ${isActive ? styles.filterActive : ""}`}
-                onClick={() => setActiveCat(cat)}
-              >
-                {cat} <span className={styles.filterCount}>{count}</span>
-              </button>
-            );
-          })}
+        <div className={styles.gridFeatured}>
+          {projectsData.map((project) => (
+            <ProjectCard key={project.id} {...project} onView={open} />
+          ))}
         </div>
 
-        {activeCat === "All" ? (
-          <>
-            <div className={styles.sectionLabel}>
-              <span className={styles.sectionLabelDot} aria-hidden="true" />
-              Featured / Production Projects — backend & full-stack depth
-            </div>
-            <div className={styles.gridFeatured}>
-              {featuredProjects.map((project) => (
-                <ProjectCard key={project.id} {...project} onView={open} />
-              ))}
-            </div>
-
-            <div className={styles.sectionLabel} style={{ marginTop: "1.6rem" }}>
-              <span className={styles.sectionLabelDot} aria-hidden="true" style={{ background: "var(--text-muted)" }} />
-              Other Projects & Experiments
-            </div>
-            <div className={styles.grid}>
-              {otherProjects.map((project) => (
-                <ProjectCard key={project.id} {...project} onView={open} />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className={styles.grid}>
-            {filtered.map((project) => (
-              <ProjectCard key={project.id} {...project} onView={open} />
+        <div className={styles.moreWork}>
+          <div className={styles.moreWorkHead}>
+            <h3>More live work</h3>
+            <p>Client sites and products shipped with the same stack.</p>
+          </div>
+          <ul className={styles.moreWorkList}>
+            {moreWorkData.map((item) => (
+              <li key={item.title} className={styles.moreWorkItem}>
+                <div className={styles.moreWorkMeta}>
+                  <span className={styles.moreWorkTitle}>{item.title}</span>
+                  <span className={styles.moreWorkNote}>{item.note}</span>
+                </div>
+                <div className={styles.moreWorkLinks}>
+                  {item.links.map((link) => (
+                    <a
+                      key={link.href + link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.moreWorkLink}
+                    >
+                      {link.label} <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </li>
             ))}
-          </div>
-        )}
+          </ul>
+        </div>
       </div>
 
       <AnimatePresence>{selected && <ProjectModal project={selected} onClose={close} />}</AnimatePresence>

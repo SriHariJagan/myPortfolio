@@ -29,9 +29,9 @@
 
 ### 🎯 Full-Stack Developer
 
-Results-driven developer with **2+ years** of hands-on experience delivering **production-grade web applications** for real businesses. I own the full lifecycle — from requirement gathering and API design through UI implementation, authentication, deployment, and production maintenance.
+Results-driven developer with **2.5+ years** of hands-on experience delivering **production-grade web applications** for real businesses. I own the full lifecycle — from requirement gathering and API design through UI implementation, authentication, deployment, and production maintenance.
 
-**Currently at TTL Engineering** — shipping applications across healthcare, business automation, and CMS domains with full ownership.
+**Currently at Xperts Tech Sphere Solutions** — building MetaHealth, a multi-role hospital management system. Previously at TTL Engineering, shipping client platforms across construction, infrastructure and wellness.
 
 **Core competencies:**
 - **Full-Stack Architecture** — React interfaces connected to REST APIs and normalized databases
@@ -93,17 +93,32 @@ Results-driven developer with **2+ years** of hands-on experience delivering **p
 
 <table>
 <tr>
-<td width="18%" valign="top" align="center"><strong>Apr 2024<br/>Present</strong></td>
+<td width="18%" valign="top" align="center"><strong>May 2026<br/>Present</strong></td>
 <td valign="top">
 
-### 🏢 TTL Engineering Pvt. Ltd — Full Stack Developer
-**Andhra Pradesh, India** · Full-time
+### 🏥 Xperts Tech Sphere Solutions — Full Stack Developer
+**Hyderabad, India** · Full-time
+
+- Building **MetaHealth**, a multi-role Hospital Management System with React.js, TypeScript, Node.js, Express.js and MySQL
+- Delivering role-based workflows for doctors, nursing, reception, pharmacy, diagnostics, blood bank, ambulance and administration
+- Developing REST APIs with JWT authentication, RBAC and request validation; designing database schemas and hospital modules
+- Owning features end to end — UI, API, database, debugging and Docker/Nginx deployment
+- Stack: `React.js` `TypeScript` `Node.js` `Express.js` `MySQL` `JWT` `RBAC` `Docker` `Nginx`
+
+</td>
+</tr>
+<tr>
+<td width="18%" valign="top" align="center"><strong>Apr 2024<br/>Apr 2026</strong></td>
+<td valign="top">
+
+### 🏢 TTL Engineering Pvt. Ltd — Software Engineer (Full Stack)
+**Hyderabad, India** · Full-time
 
 - Shipped **5+ production applications** across healthcare, business automation, and CMS domains
 - Built **100+ reusable React components** to accelerate feature delivery and maintain UI consistency
 - Designed and developed **45+ REST APIs** using Node.js, Express.js, and FastAPI for authentication, RBAC, payments, and business workflows
-- Delivered core modules for a **multi-role Hospital Management platform** supporting Doctor, Pharmacy, Lab, Blood Bank, Ambulance, and Admin workflows with secure role-based access control
-- Implemented **Razorpay payment flows**, server-side verification, and webhooks for secure production transactions
+- Delivered core modules for wellness, construction and infrastructure clients with secure role-based access control
+- Implemented **Razorpay and Pesapal payment flows**, server-side verification, and webhooks for secure production transactions
 - Managed **Docker-based deployments**, Nginx, PM2, and VPS infrastructure
 - Stack: `React.js` `Node.js` `Express.js` `FastAPI` `MongoDB` `MySQL` `Redux Toolkit` `Tailwind CSS` `JWT` `Razorpay` `Docker` `Nginx` `PM2` `Vercel` `Netlify`
 
@@ -213,10 +228,10 @@ Flagship website for Pragya Yoga Alliance with fully functional Razorpay Standar
 <tr>
 <td width="55%" valign="top">
 
-#### **Soma Wellness — Yoga & Wellness** 🌿
-**Internationalized wellness platform** · M-Pesa payment gateway · i18n (EN/SW)
+#### **Halisprings — Wellness & Retreat Platform** 🌿
+**International wellness website** · M-Pesa payment gateway · i18n (EN/SW) · Live: [halisprings.com](https://www.halisprings.com/)
 
-Flagship website for Soma Wellness with full M-Pesa Checkout integration and comprehensive e-commerce + wellness flows.
+Live website for Halisprings, a premium wellness brand in Kenya, with full M-Pesa checkout and complete booking and e-commerce flows.
 
 **Highlights:**
 - React 19, Vite, TanStack Query, i18next + BrowserLanguageDetector (EN/SW), Framer Motion
@@ -228,7 +243,7 @@ Flagship website for Soma Wellness with full M-Pesa Checkout integration and com
 
 </td>
 <td width="45%" valign="top" align="center">
-<img src="https://raw.githubusercontent.com/SriHariJagan/SriHariJagan/main/assets/somawell.jpg" alt="Soma Wellness" width="350" />
+<img src="public/Images/project/halisprings.webp" alt="Halisprings" width="350" />
 </td>
 </tr>
 </table>
@@ -266,7 +281,7 @@ Full-stack project management platform for geotechnical field workflows with sec
 <td width="55%" valign="top">
 
 #### **Eccellenza Infra — Business Website** 🏢
-**Commercial interior design & construction** · Live: [eccellenzainfra.com](https://eccellenzainfra.com)
+**Commercial interior design & construction** · Live: [eccellenzainfra.in](https://eccellenzainfra.in/)
 
 Production business website featuring animated UI, dynamic project gallery, and strong SEO performance.
 
@@ -327,6 +342,30 @@ Multi-category product showcase with inquiry forms and automated lead management
 </td>
 <td width="45%" valign="top" align="center">
 <img src="https://raw.githubusercontent.com/SriHariJagan/SriHariJagan/main/assets/jkgranimarmo.png" alt="JK Grani Marmo" width="350" />
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="55%" valign="top">
+
+#### **Shree Surbhi Kripa Pariwar — Charity Website** 🪔
+**Gau Seva & community trust website** · Live: [surbhikripapariwar.com](https://surbhikripapariwar.com/index.html)
+
+Recently launched website for a Gurugram-based charity trust, sharing its daily seva, satsang events, gallery and donation information.
+
+**Highlights:**
+- Bilingual English and Hindi pages with a shared design system
+- Sections for seva, satsang, gallery, press, contact and donations
+- SEO metadata, JSON-LD organisation data and social preview tags
+- Accessible, mobile-first build using HTML, CSS and lightweight JavaScript
+
+**Stack:** `HTML5` `CSS3` `Vanilla JavaScript` `SEO` `Accessibility`
+
+</td>
+<td width="45%" valign="top" align="center">
+<img src="public/Images/project/surbhikripa.webp" alt="Shree Surbhi Kripa Pariwar" width="350" />
 </td>
 </tr>
 </table>

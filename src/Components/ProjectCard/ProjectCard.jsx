@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight, Star, Check } from "lucide-react";
+import { Github, ArrowUpRight } from "lucide-react";
 import styles from "../../Pages/Projects/projects.module.css";
 import techIcons from "../TechIcons";
 
@@ -10,11 +10,21 @@ const fadeUp = {
 };
 
 const ProjectCard = (props) => {
-  const { id, title, image, tech, description, points, live, github, category, featured, onView } = props;
+  const { title, image, tech, description, live, github, category, onView } = props;
   const fullProject = props;
+
+  let host = category;
+  if (live) {
+    try {
+      host = new URL(live).hostname.replace(/^www\./, "");
+    } catch {
+      host = category;
+    }
+  }
+
   return (
     <motion.article
-      className={`${styles.card} ${featured ? styles.cardFeatured : ""}`}
+      className={styles.card}
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
@@ -34,14 +44,6 @@ const ProjectCard = (props) => {
 
       <div className={styles.cardTop}>
         <span className={styles.categoryPill}>{category}</span>
-        <div className={styles.topRight}>
-          {featured && (
-            <span className={styles.featuredBadge}>
-              <Star size={11} aria-hidden="true" /> Featured
-            </span>
-          )}
-          <span className={styles.indexBadge}>0{id}</span>
-        </div>
       </div>
 
       <div className={styles.imageWrap}>
@@ -51,7 +53,7 @@ const ProjectCard = (props) => {
             <span className={styles.dotYellow} />
             <span className={styles.dotGreen} />
           </span>
-          <span className={styles.browserUrlSmall}>{live ? (() => { try { return new URL(live).hostname; } catch { return category; } })() : category}</span>
+          <span className={styles.browserUrlSmall}>{host}</span>
           {live && <span className={styles.livePulse} aria-hidden="true" />}
         </div>
         <img src={image} alt={`${title} — preview`} width={640} height={360} loading="lazy" decoding="async" />
@@ -62,17 +64,6 @@ const ProjectCard = (props) => {
 
       <h3 className={styles.cardTitle}>{title}</h3>
       <p className={styles.description}>{description}</p>
-
-      <ul className={styles.pointsPreview}>
-        {points.slice(0, 2).map((p, i) => (
-          <li key={i}>
-            <span className={styles.miniCheck} aria-hidden="true">
-              <Check size={11} />
-            </span>
-            <span>{p.length > 92 ? `${p.slice(0, 92)}…` : p}</span>
-          </li>
-        ))}
-      </ul>
 
       <div className={styles.techPreview} aria-label="Tech stack">
         {tech.slice(0, 4).map((t) => {
@@ -93,8 +84,10 @@ const ProjectCard = (props) => {
         </span>
         <div className={styles.cardLinks} onClick={(e) => e.stopPropagation()}>
           {live && (
-            <a href={live} target="_blank" rel="noreferrer" className={styles.liveBadge} aria-label={`Live demo of ${title}`}>
-              <ExternalLink size={12} aria-hidden="true" /> Live
+            <a href={live} target="_blank" rel="noreferrer" className={styles.liveBadge} aria-label={`Open the live website for ${title}`}>
+              <span className={styles.liveBadgeDot} aria-hidden="true" />
+              Live site
+              <ArrowUpRight size={12} aria-hidden="true" />
             </a>
           )}
           {github && (

@@ -1,38 +1,23 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Layers, Shield, Database, Rocket, Palette, Users, Code2, ArrowRight, Sparkles } from "lucide-react";
+import { Layers, Shield, Database, Code2, ArrowRight } from "lucide-react";
 import styles from "./about.module.css";
 
 const strengths = [
   {
     icon: Layers,
-    title: "Backend API Development",
-    desc: "RESTful APIs with Node.js, Express.js and TypeScript — validation with Zod, centralized error handling and JWT-secured routes.",
-  },
-  {
-    icon: Shield,
-    title: "Authentication & RBAC",
-    desc: "JWT authentication with role-based access control for multi-role applications — protecting sensitive workflows per user tier.",
+    title: "Backend & APIs",
+    desc: "Node.js, Express.js and FastAPI APIs — validation, pagination and clean service-layer boundaries.",
   },
   {
     icon: Database,
     title: "Database Design",
-    desc: "Normalized schemas with MySQL, PostgreSQL and MongoDB using Prisma and SQLAlchemy — relationships, transactions and query design.",
+    desc: "Normalised MySQL, PostgreSQL and MongoDB schemas, with JWT auth and role-based access layered on top.",
   },
   {
-    icon: Palette,
-    title: "Full-Stack Integration",
-    desc: "React interfaces connected to REST APIs with validation and error states — production UI integrated end-to-end with backend workflows.",
-  },
-  {
-    icon: Rocket,
-    title: "Deployment & Infrastructure",
-    desc: "Docker, Linux, Nginx, PM2 and Vercel / Netlify / Render — from build to production with monitoring and graceful shutdown.",
-  },
-  {
-    icon: Users,
-    title: "Third-Party Integrations",
-    desc: "Payment gateways (Razorpay, M-Pesa), email APIs and external REST integrations for real business transactions.",
+    icon: Shield,
+    title: "Production Delivery",
+    desc: "Docker, Nginx and PM2 on Linux VPS, plus Vercel and Netlify — shipped and debugged in production.",
   },
 ];
 
@@ -46,27 +31,17 @@ const About = () => {
         <div className={styles.left}>
           <p className="mono-label">About</p>
           <h2 id="about-heading" className={styles.heading}>
-            I build real applications <span>that ship</span> — not demos.
+            I build real applications <span>that ship</span>.
           </h2>
           <p className={styles.lead}>
-            I&apos;m a Software Engineer and Full Stack Developer with 2+ years of experience
-            designing, developing, and deploying production-grade applications using React.js,
-            Node.js, TypeScript, Express.js, FastAPI, MongoDB, and MySQL. I&apos;ve worked on
-            healthcare, project management, payment and business platforms, with experience spanning
-            RESTful API development, JWT-based authentication, role-based access control, database
-            design, third-party integrations and end-to-end deployment.
+            Software Engineer with 2.5+ years building production applications across healthcare,
+            construction and wellness. I own features end to end — React interfaces, Node and
+            FastAPI APIs, database design and deployment.
           </p>
           <p className={styles.body}>
-            My core stack is React.js, Node.js, TypeScript, Express.js and FastAPI with MySQL,
-            PostgreSQL, MongoDB, Prisma and SQLAlchemy. I build full-stack production applications —
-            RESTful APIs with validation and error handling, JWT authentication with RBAC, normalized
-            database schemas and clean router&nbsp;→&nbsp;service&nbsp;→&nbsp;schema separation.
-          </p>
-          <p className={styles.body}>
-            At XTS Services I&apos;ve shipped production applications used daily by business
-            clients, building JWT-secured, role-based platforms while working directly with
-            stakeholders. I work across frontend, backend, database and deployment layers to deliver
-            features from development through production release.
+            Currently building MetaHealth, a multi-role hospital management system. Earlier I
+            shipped 45+ secured APIs and payment-enabled client platforms for teams in India and
+            Kenya.
           </p>
           <div className={styles.metaGroup}>
             <span className={styles.metaPill}>

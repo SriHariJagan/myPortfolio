@@ -127,6 +127,10 @@
   gap: 1rem;
 }
 
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .group {
   position: relative;
   overflow: hidden;
@@ -176,7 +180,7 @@
 
 .groupHead {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.85rem;
   margin-bottom: 0.75rem;
 }

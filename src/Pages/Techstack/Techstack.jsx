@@ -50,7 +50,7 @@ const Techstack = () => {
             <h2 className={styles.title}>Stack by layer</h2>
             <p className={styles.sub}>Grouped for scanning — icons where available, with production context.</p>
           </div>
-          <span className={styles.badge}>Production-verified</span>
+          <span className={styles.badge}>Grouped by layer</span>
         </motion.div>
 
         <div className={styles.groups}>

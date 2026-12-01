@@ -497,7 +497,7 @@
   color: var(--text-primary);
   line-height: 1.25;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -509,7 +509,7 @@
   line-height: 1.55;
   color: var(--text-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -623,6 +623,25 @@
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 14px rgba(99,102,241,0.22);
+}
+
+.liveBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+  animation: liveBadgePulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes liveBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28); }
+  50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveBadgeDot { animation: none; }
 }
 
 .liveBadge::after {
@@ -984,10 +1003,18 @@
 }
 
 .modalActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
-  padding-top: 0.9rem;
+  align-items: center;
+  margin: 0.4rem -1.35rem -1.2rem;
+  padding: 0.85rem 1.35rem;
+  background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--border-color);
   margin-top: auto;
 }
@@ -1010,9 +1037,46 @@
 .modalLive {
   position: relative;
   overflow: hidden;
+  gap: 0.7rem;
+  min-height: 54px;
+  padding: 0.5rem 0.85rem 0.5rem 0.8rem;
   background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 100%);
   color: #fff;
   box-shadow: 0 6px 18px rgba(99,102,241,0.22);
+}
+
+.modalLiveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.26);
+  flex-shrink: 0;
+}
+
+.modalLiveText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+
+.modalLiveLabel {
+  font-size: 0.88rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.modalLiveDomain {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
 }
 
 .modalLive::after {
@@ -1315,4 +1379,113 @@
   font-size: 0.68rem;
   color: var(--accent);
   font-weight: 600;
+}
+
+/* More live work — compact list below the featured cards */
+.moreWork {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.moreWorkHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.moreWorkHead h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.moreWorkHead p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.moreWorkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.moreWorkItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.15rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.moreWorkItem:last-child {
+  border-bottom: none;
+}
+
+.moreWorkMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.moreWorkTitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.moreWorkNote {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.moreWorkLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.moreWorkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.moreWorkLink:hover {
+  color: var(--accent);
+  border-color: var(--accent-ring);
+  background: var(--accent-soft);
+}
+
+.moreWorkLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .moreWorkItem {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
 }
