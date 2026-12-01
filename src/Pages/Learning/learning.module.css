@@ -1111,6 +1111,33 @@
   margin-right: 0.35rem;
 }
 
+.analogy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px dashed var(--accent-ring);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+
+.analogy svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.analogy p {
+  font-size: 0.73rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.analogy strong {
+  color: var(--text-primary);
+}
+
 /* Explanation */
 .explain {
   margin-top: 0.8rem;
@@ -1191,6 +1218,173 @@
 
 .tip strong {
   color: var(--text-primary);
+}
+
+/* Worked examples */
+.examples,
+.scenarios {
+  margin-top: 0.85rem;
+}
+
+.examples h4,
+.scenarios h4 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.35rem;
+}
+
+.example {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.example + .example {
+  margin-top: 0.55rem;
+}
+
+.exampleHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.exampleTitle {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e6edf3;
+  line-height: 1.35;
+}
+
+.exampleLang {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7ee787;
+  background: rgba(126, 231, 135, 0.12);
+  border-radius: 999px;
+  padding: 0.06rem 0.36rem;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.16rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: transparent;
+  color: #9da7b3;
+  font-family: inherit;
+  font-size: 0.55rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.copyBtn:hover {
+  color: #e6edf3;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.code {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  line-height: 1.62;
+  color: #d6e2f0;
+  tab-size: 2;
+}
+
+.code code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.exampleOutput {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.38rem 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(126, 231, 135, 0.05);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: #a8d5b5;
+  white-space: pre-wrap;
+}
+
+.exampleOutput span {
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7ee787;
+}
+
+/* Real-world scenarios */
+.scenarioGrid {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.scenario {
+  position: relative;
+  padding: 0.5rem 0.6rem 0.5rem 1.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+}
+
+.scenarioNum {
+  position: absolute;
+  top: 0.52rem;
+  left: 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.scenarioTitle {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.scenario p {
+  margin-top: 0.18rem;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.scenarioTakeaway {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.28rem;
+  color: var(--secondary) !important;
+}
+
+.scenarioTakeaway svg {
+  flex-shrink: 0;
+  margin-top: 0.28em;
 }
 
 .qFoot {

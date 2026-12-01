@@ -5,10 +5,12 @@ import {
   Binary,
   BookOpen,
   Boxes,
+  Check,
   CheckCircle2,
   ChevronDown,
   Cloud,
   Code2,
+  Copy,
   Cpu,
   Database,
   GitBranch,
@@ -66,6 +68,47 @@ const defaultTopic =
     (topic) => topic.key === "programming/javascript/event-loop"
   ) || defaultGroup.topics[0];
 
+const CodeExample = ({ example }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(example.code);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // clipboard may be blocked — the code is still selectable
+    }
+  };
+
+  return (
+    <div className={styles.example}>
+      <div className={styles.exampleHead}>
+        <span className={styles.exampleTitle}>{example.title}</span>
+        <span className={styles.exampleLang}>{example.language}</span>
+        <button
+          type="button"
+          className={styles.copyBtn}
+          onClick={copyCode}
+          aria-label={copied ? "Code copied" : "Copy code"}
+        >
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre className={styles.code}>
+        <code>{example.code.trim()}</code>
+      </pre>
+      {example.output && (
+        <p className={styles.exampleOutput}>
+          <span>Output</span>
+          {example.output}
+        </p>
+      )}
+    </div>
+  );
+};
+
 const FlowDiagram = ({ diagram }) => {
   const [active, setActive] = useState(0);
   const activeNode = diagram.nodes[active] || diagram.nodes[0];
@@ -114,7 +157,6 @@ const Learning = () => {
     return "dark";
   });
   const [activeDomainId, setActiveDomainId] = useState(defaultDomain.id);
-  const [expandedDomainId, setExpandedDomainId] = useState(defaultDomain.id);
   const [activeGroupId, setActiveGroupId] = useState(defaultGroup.id);
   const [activeTopicKey, setActiveTopicKey] = useState(defaultTopic.key);
   const [query, setQuery] = useState("");
@@ -259,20 +301,11 @@ const Learning = () => {
       group.topics[0];
 
     setActiveDomainId(domain.id);
-    setExpandedDomainId(domain.id);
     setActiveGroupId(group.id);
     setActiveTopicKey(topic ? topic.key : null);
     setQuery("");
     setReadyOnly(false);
     setDrawerOpen(false);
-  };
-
-  const toggleDomain = (domainId) => {
-    if (domainId === activeDomainId) {
-      setExpandedDomainId((current) => (current === domainId ? null : domainId));
-      return;
-    }
-    selectDomain(domainId);
   };
 
   const selectGroup = (groupId) => {
@@ -749,6 +782,16 @@ const Learning = () => {
 
                   <p className={styles.oneLiner}>{activeTopic.lesson.summary}</p>
 
+                  {activeTopic.lesson.analogy && (
+                    <div className={styles.analogy}>
+                      <Sparkles size={15} aria-hidden="true" />
+                      <p>
+                        <strong>Remember it like this:</strong>{" "}
+                        {activeTopic.lesson.analogy}
+                      </p>
+                    </div>
+                  )}
+
                   {activeTopic.lesson.diagram && (
                     <FlowDiagram diagram={activeTopic.lesson.diagram} />
                   )}
@@ -759,6 +802,40 @@ const Learning = () => {
                       <p key={index}>{paragraph}</p>
                     ))}
                   </div>
+
+                  {activeTopic.lesson.examples?.length > 0 && (
+                    <div className={styles.examples}>
+                      <h4>Worked example</h4>
+                      {activeTopic.lesson.examples.map((example, index) => (
+                        <CodeExample key={index} example={example} />
+                      ))}
+                    </div>
+                  )}
+
+                  {activeTopic.lesson.scenarios?.length > 0 && (
+                    <div className={styles.scenarios}>
+                      <h4>Where it shows up in real work</h4>
+                      <div className={styles.scenarioGrid}>
+                        {activeTopic.lesson.scenarios.map((scenario, index) => (
+                          <div className={styles.scenario} key={scenario.title}>
+                            <span className={styles.scenarioNum} aria-hidden="true">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <strong className={styles.scenarioTitle}>
+                              {scenario.title}
+                            </strong>
+                            <p>{scenario.situation}</p>
+                            {scenario.takeaway && (
+                              <p className={styles.scenarioTakeaway}>
+                                <CheckCircle2 size={11} aria-hidden="true" />
+                                {scenario.takeaway}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <div className={styles.keyPoints}>
                     <h4>Key points</h4>

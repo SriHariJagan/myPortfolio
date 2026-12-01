@@ -13,6 +13,7 @@
 // ============================================================
 
 import { subjects } from "./learningData";
+import { programmingLessons } from "./learning/programming";
 
 const questions = Object.values(subjects).flatMap(
   (subject) => subject.questions
@@ -60,11 +61,17 @@ const contentMap = {
   "system-design/distributed/idempotency": "sd-idempotency",
 };
 
-export const lessons = Object.fromEntries(
+const starterLessons = Object.fromEntries(
   Object.entries(contentMap)
     .map(([key, questionId]) => [key, lessonFromQuestion(questionId)])
     .filter(([, lesson]) => Boolean(lesson))
 );
+
+// Fully authored lessons take precedence over the starter answers.
+export const lessons = {
+  ...starterLessons,
+  ...programmingLessons,
+};
 
 export const getLesson = (topicKey) => lessons[topicKey] || null;
 
